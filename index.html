@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>BaseBridge Miner — BBE</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="card">
+      <div class="title">⛏ BaseBridge Miner</div>
+      <div class="subtitle">Earn BBE by mining, tasks & referrals</div>
+      <div class="user-row">
+        <img id="userpic" alt="avatar">
+        <div>
+          <div id="username">Miner</div>
+          <div id="userid" class="muted"></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="stats card">
+      <div class="row">
+        <div>
+          <div class="label">Balance</div>
+          <div class="value"><span id="balance">0</span> BBE</div>
+        </div>
+        <div>
+          <div class="label">Energy</div>
+          <div class="value"><span id="energy">0</span>/<span id="maxEnergy">0</span></div>
+        </div>
+        <div>
+          <div class="label">Streak</div>
+          <div class="value"><span id="streak">0</span> 🔥</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="actions card">
+      <button id="mineBtn" class="primary">⛏ Mine</button>
+      <button id="bonusBtn">🎁 Daily Bonus</button>
+      <button id="tasksBtn">🧩 Tasks</button>
+      <button id="refBtn">👥 Referral</button>
+      <button id="withdrawBtn">💸 Withdraw</button>
+      <button id="leaderboardBtn">🏆 Leaderboard</button>
+    </section>
+
+    <section id="tasksPanel" class="card hidden">
+      <div class="panel-title">Tasks</div>
+      <div class="task-list" id="taskList"></div>
+      <button id="closeTasks">Close</button>
+    </section>
+
+    <section id="refPanel" class="card hidden">
+      <div class="panel-title">Referral</div>
+      <div class="muted">Share your link; you earn when they join.</div>
+      <input id="refLink" readonly>
+      <button id="copyRef">Copy Link</button>
+      <button id="closeRef">Close</button>
+    </section>
+
+    <section id="leaderboardPanel" class="card hidden">
+      <div class="panel-title">Leaderboard (Top 20)</div>
+      <ol id="leaderboard"></ol>
+      <button id="closeLeaderboard">Close</button>
+    </section>
+
+    <section id="withdrawPanel" class="card hidden">
+      <div class="panel-title">Withdraw</div>
+      <label>Network (demo): TON / Polygon</label>
+      <input id="wallet" placeholder="Your wallet address">
+      <input id="amount" type="number" min="1" step="1" placeholder="Amount in BBE">
+      <button id="requestWithdraw" class="primary">Request Withdraw</button>
+      <div class="muted">* Demo sends a request to your bot via sendData().</div>
+      <button id="closeWithdraw">Close</button>
+    </section>
+
+    <footer>
+      <div class="muted">BBE token (demo). For education only — not real mining.</div>
+    </footer>
+  </div>
+
+  <script>
+    window.__CONFIG__ = {
+      API_BASE: '', // e.g. 'https://your-backend.onrender.com'
+      TOKEN: 'BBE'
+    };
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
